@@ -1,0 +1,51 @@
+[package]
+name = "exhume_mcp"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+description = "Scoped native Exhume forensic capabilities over Model Context Protocol"
+repository = "https://github.com/forensicxlab/exhume_mcp"
+license = "GPL-3.0-only"
+readme = "README.md"
+include = ["Cargo.toml", "LICENSE", "README.md", "src/**/*.rs", "tests/**/*.rs", "examples/*.json"]
+
+[lib]
+name = "exhume_mcp"
+
+[[bin]]
+name = "exhume-mcp"
+path = "src/main.rs"
+
+[features]
+default = []
+sqlcipher = ["exhume_artefacts/sqlcipher", "exhume_indexer/sqlcipher"]
+sqlcipher-vendored-openssl = ["sqlcipher", "exhume_artefacts/sqlcipher-vendored-openssl", "exhume_indexer/sqlcipher-vendored-openssl"]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive"] }
+exhume_body = "=0.7.0"
+exhume_partitions = "=0.6.0"
+exhume_lvm = "=0.3.1"
+exhume_filesystem = "=0.8.0"
+exhume_artefacts = "=0.7.0"
+exhume_indexer = "=0.8.0"
+exhume_grep = "=0.4.0"
+fs2 = "0.4"
+hex = "0.4"
+jsonschema = { version = "=0.64.1", default-features = false }
+regex = "1"
+rmcp = { version = "=3.12.0", default-features = false, features = ["server", "transport-io"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"

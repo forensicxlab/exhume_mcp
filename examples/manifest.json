@@ -1,0 +1,13 @@
+{
+  "workspace": "./derived",
+  "allow_derived_writes": true,
+  "sources": [
+    {
+      "id": "laptop",
+      "name": "Selected laptop evidence",
+      "path": "./evidence",
+      "kind": "folder",
+      "evidence_id": "1"
+    }
+  ]
+}
