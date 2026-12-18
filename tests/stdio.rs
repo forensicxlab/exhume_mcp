@@ -28,6 +28,19 @@ impl Client {
         Self::start_command(command, true).await
     }
     async fn start_command(mut command: Command, modern: bool) -> Self {
+        // Keep cold executable/native-loader startup outside the per-request
+        // protocol deadline. This probe cannot open evidence or a workspace.
+        let startup = tokio::time::timeout(
+            Duration::from_secs(60),
+            Command::new(env!("CARGO_BIN_EXE_exhume-mcp"))
+                .arg("--version")
+                .kill_on_drop(true)
+                .output(),
+        )
+        .await
+        .unwrap()
+        .unwrap();
+        assert!(startup.status.success());
         let mut child = command
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
